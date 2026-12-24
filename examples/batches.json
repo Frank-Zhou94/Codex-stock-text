@@ -1,0 +1,309 @@
+[
+  {
+    "id": "last-roll",
+    "title": "Who gets the last R10?",
+    "blurb": "Both tickets ask for R10. Try using the last original refill on A first.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": 2500,
+          "tray": null
+        },
+        {
+          "id": "B",
+          "request": "R10",
+          "serial": 2499,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 1,
+        "R20": 1,
+        "R30": 0,
+        "CLIP": 0,
+        "SHIM": 0
+      }
+    },
+    "expect": "PICK"
+  },
+  {
+    "id": "two-kits",
+    "title": "Both numbers work. Can we pick?",
+    "blurb": "Stock covers either serial band. A clip on the wrong printer still invalidates a fixed kit.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 1,
+        "R30": 0,
+        "CLIP": 1,
+        "SHIM": 0
+      }
+    },
+    "expect": "ASK"
+  },
+  {
+    "id": "missing-label",
+    "title": "Which tray is installed?",
+    "blurb": "Only the paper configuration works with this inventory.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R20",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 0,
+        "R30": 1,
+        "CLIP": 0,
+        "SHIM": 0
+      }
+    },
+    "expect": "ASK"
+  },
+  {
+    "id": "arrows",
+    "title": "Can two arrows be chained?",
+    "blurb": "R30 can serve some R20 tickets. There is no approved route from R10 to R30.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": 3000,
+          "tray": "paper"
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 0,
+        "R30": 3,
+        "CLIP": 1,
+        "SHIM": 1
+      }
+    },
+    "expect": "HOLD"
+  },
+  {
+    "id": "clash",
+    "title": "Three printers, two possible kits",
+    "blurb": "Any pair can be covered. The third ticket exposes a conflict that a pairwise check misses.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": 1130,
+          "tray": null
+        },
+        {
+          "id": "B",
+          "request": "R10",
+          "serial": 1130,
+          "tray": null
+        },
+        {
+          "id": "C",
+          "request": "R10",
+          "serial": 1130,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 1,
+        "R20": 2,
+        "R30": 0,
+        "CLIP": 1,
+        "SHIM": 0
+      }
+    },
+    "expect": "HOLD"
+  },
+  {
+    "id": "one-question",
+    "title": "Which missing fact matters?",
+    "blurb": "A has no tray label. B has no serial. Only one answer can change the pick list.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R20",
+          "serial": null,
+          "tray": null
+        },
+        {
+          "id": "B",
+          "request": "R10",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 2,
+        "R30": 0,
+        "CLIP": 1,
+        "SHIM": 0
+      }
+    },
+    "expect": "ASK"
+  },
+  {
+    "id": "reserve",
+    "title": "Keep the universal part free",
+    "blurb": "A can use R20 in a known configuration. B needs one allocation that works across serial bands.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": 2001,
+          "tray": null
+        },
+        {
+          "id": "B",
+          "request": "R10",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 1,
+        "R20": 1,
+        "R30": 0,
+        "CLIP": 1,
+        "SHIM": 0
+      }
+    },
+    "expect": "PICK"
+  },
+  {
+    "id": "reverse",
+    "title": "Can an old refill go backwards?",
+    "blurb": "The original request is R20. Tape or spare clips cannot turn an R10 into an approved replacement.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R20",
+          "serial": 2478,
+          "tray": "paper"
+        }
+      ],
+      "stock": {
+        "R10": 1,
+        "R20": 0,
+        "R30": 0,
+        "CLIP": 3,
+        "SHIM": 0
+      }
+    },
+    "expect": "HOLD"
+  },
+  {
+    "id": "tie",
+    "title": "Equal cost, stable pick list",
+    "blurb": "Both requests can use a bare R20. Compare the result after reversing the input order.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "B",
+          "request": "R10",
+          "serial": 2600,
+          "tray": null
+        },
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": 2914,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 1,
+        "R20": 1,
+        "R30": 0,
+        "CLIP": 0,
+        "SHIM": 0
+      }
+    },
+    "expect": "PICK"
+  },
+  {
+    "id": "split",
+    "title": "Two unknowns compete for R20",
+    "blurb": "A needs a native R10 refill. B needs R20. A late serial and a paper tray are both required.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R10",
+          "serial": null,
+          "tray": null
+        },
+        {
+          "id": "B",
+          "request": "R20",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 1,
+        "R30": 1,
+        "CLIP": 0,
+        "SHIM": 0
+      }
+    },
+    "expect": "ASK"
+  },
+  {
+    "id": "shims",
+    "title": "Two film printers share a shim",
+    "blurb": "The restock example minimizes added pieces across all three jobs.",
+    "batch": {
+      "tickets": [
+        {
+          "id": "A",
+          "request": "R20",
+          "serial": null,
+          "tray": "film"
+        },
+        {
+          "id": "B",
+          "request": "R20",
+          "serial": null,
+          "tray": "film"
+        },
+        {
+          "id": "C",
+          "request": "R30",
+          "serial": null,
+          "tray": null
+        }
+      ],
+      "stock": {
+        "R10": 0,
+        "R20": 0,
+        "R30": 2,
+        "CLIP": 0,
+        "SHIM": 1
+      }
+    },
+    "expect": "HOLD"
+  }
+]

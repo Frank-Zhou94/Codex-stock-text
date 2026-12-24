@@ -1,0 +1,22 @@
+{
+  "name": "parts-desk",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local, receipt-backed parts allocation exercise for Knolo agents.",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test",
+    "proof": "node tools/proof.mjs",
+    "verify": "node tools/verify.mjs",
+    "demo": "node tools/demo.mjs"
+  },
+  "devDependencies": {
+    "@knolo/box": "0.1.2",
+    "@knolo/cli": "6.2.11",
+    "@knolo/mcp": "0.2.4"
+  }
+}
